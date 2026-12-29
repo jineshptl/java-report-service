@@ -11,3 +11,14 @@ Needs Java 25 and Maven.
 mvn -q compile dependency:copy-dependencies -DoutputDirectory=target/lib
 java -cp 'target/classes:target/lib/*' Report
 ```
+
+## How it works
+
+    Report.java -> prints a sales report as CSV
+    pull request -> scan -> merge
+
+## Files
+
+- `src/main/java/Report.java`: makes the report
+- `pom.xml`: packages it needs, the scan reads this
+- `.github/workflows/security.yml`: runs the security scan
